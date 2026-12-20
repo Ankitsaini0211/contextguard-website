@@ -4,7 +4,22 @@ A dependency-free static website for the ContextGuard Jira app. It contains a pr
 
 ## Before publishing
 
-The privacy policy and terms are drafts, not legal advice or approved contracts. Replace all highlighted owner placeholders and have the documents reviewed before making them public or linking them to an app installation. In particular, provide a monitored public privacy/support address; confirm the legal contracting party, applicable governing law, and liability wording; and establish a practical process for requests concerning stored Atlassian account IDs. Do not publish a placeholder as a final contact or legal clause.
+The privacy policy and terms are drafts, not legal advice or approved contracts. They describe production version 2.1.0 and the verified privacy-minimizing implementation, while keeping incomplete production-installation cleanup and legal decisions explicit. Do not present them as final until the owner completes the decisions below.
+
+### Required before public distribution
+
+- Ankit Saini is confirmed as the individual developer. ContextGuard is a product brand, not a claimed registered company.
+- Confirm that supportcontextguard@gmail.com is actively monitored and that the owner can handle support and privacy requests.
+- Production version 2.1.0 no longer writes reviewer account IDs to new finding lifecycle history. The bounded legacy cleanup completed on the hosted development installation; completion has not yet been verified for the separate production installation. Do not claim production legacy records are clean until that check is complete.
+- Obtain owner/legal review of whether retained Jira project/work-item IDs, evidence paths, timestamps, and fingerprints are personal data in context, and whether Atlassian’s user-data reporting requirements apply. The app has no self-service account-specific export or selective-erasure workflow. Do not describe stored data as anonymous solely because reviewer account IDs are no longer written.
+- Have qualified counsel review the final privacy notice and terms. Decide applicable law/venue, complete the warranty/liability provisions, and set an effective date only after approval.
+- A direct installation link has not been supplied. The landing page instead points users to installation guidance and the contact address; add a link only after the owner supplies a verified official route.
+
+### Optional or future commercial decisions
+
+- Future pricing, subscriptions, paid tiers, trials, renewals, refunds, and service-level commitments are intentionally absent from the initial free hackathon evaluation terms. Decide these only if a later commercial offer is made.
+- Real, approved product screenshots and a public demo video are optional owner-supplied materials; none are included in the current site.
+- A custom domain is optional.
 
 The site includes no JavaScript, analytics, tracking cookies, third-party fonts, external APIs, or build dependencies. It uses the ContextGuard icon copied from the app repository. GitHub Pages hosting may separately process technical access information under GitHub’s terms.
 
@@ -17,6 +32,7 @@ The site includes no JavaScript, analytics, tracking cookies, third-party fonts,
 - styles.css — responsive shared styles
 - .nojekyll — disables Jekyll processing
 - assets/contextguard.svg — existing ContextGuard app icon
+The landing page describes the project command center, issue panel, and Rovo assistant without displaying screenshots. No screenshot or video assets have been supplied or fabricated.
 
 ## Validate locally
 
@@ -52,34 +68,56 @@ From this directory, check the pages with any static file server or open index.h
 
 Publishing is an owner action; preparing these files has not published the website.
 
-1. Create a public GitHub repository named contextguard-website and add these files at its root. A custom domain is optional.
+1. The current local repository remote is Ankitsaini0211/contextguard-website on branch main. Confirm that this is the intended public repository and that the owner has permission to publish it. A custom domain is optional.
 2. Review the public privacy policy and terms first. Remove all owner/contact placeholders and confirm the privacy request handling process.
-3. Commit and push the website repository using the owner’s normal GitHub workflow.
+3. Commit and push the website repository using the exact commands below.
 4. In GitHub, open Settings → Pages.
 5. Under Build and deployment, select Deploy from a branch.
-6. Select the publishing branch (commonly main) and folder / (root), then save.
+6. Select the publishing branch main and folder / (root), then save.
 7. Wait for the Pages deployment to complete. For repository contextguard-website, the expected project-site URL is:
 
-    https://<github-owner>.github.io/contextguard-website/
+    https://ankitsaini0211.github.io/contextguard-website/
 
     Expected page URLs:
 
-    - https://<github-owner>.github.io/contextguard-website/
-    - https://<github-owner>.github.io/contextguard-website/privacy.html
-    - https://<github-owner>.github.io/contextguard-website/terms.html
-    - https://<github-owner>.github.io/contextguard-website/support.html
+    - https://ankitsaini0211.github.io/contextguard-website/
+    - https://ankitsaini0211.github.io/contextguard-website/privacy.html
+    - https://ankitsaini0211.github.io/contextguard-website/terms.html
+    - https://ankitsaini0211.github.io/contextguard-website/support.html
 
-8. Replace <github-owner> with the GitHub account or organization name. If a custom domain is configured, use the verified custom-domain URLs instead.
-9. Open every page in a private browser window, verify HTTPS and all navigation links, then add the approved privacy URL to the Atlassian listing/distribution configuration.
+8. If a custom domain is configured, use the verified custom-domain URLs instead.
+9. Open every page in a private browser window, verify HTTPS and all navigation links, and add the owner-approved privacy URL to Atlassian distribution settings when the legal and privacy publication gates are complete.
 
 GitHub Pages availability and plan eligibility can change. Confirm current GitHub Pages terms and plan requirements before selecting repository visibility or publishing.
 
+## Optional real screenshots and video
+
+The public landing page currently uses text descriptions of the project command center, Jira issue panel, and Rovo assistant. It contains no screenshots or video placeholders. If the owner later supplies approved captures, use actual deployed UI, remove or blur customer and account information that is not approved for publication, add concise alt text, and identify synthetic previews as synthetic. Add a video only after the final recording and public link are approved; a normal outbound link avoids loading a video provider on initial page load.
+
+## Exact owner publication commands
+
+The current origin is the GitHub repository owned by Ankitsaini0211 and the publishing branch is main. After resolving the required items above, run:
+
+    cd /home/ankit/projects/contextguard-website
+    git status --short --branch
+    git add index.html privacy.html terms.html support.html styles.css README.md .nojekyll assets/contextguard.svg
+    git commit -m "docs: publish ContextGuard product website"
+    git push origin main
+
+Then enable GitHub Pages in repository Settings → Pages → Deploy from a branch → main → / (root). These are owner-run commands; they have not been executed as part of this preparation pass.
+
+After adding real screenshot files, stage them as an explicit additional path, for example:
+
+    git add assets/screenshots/project-command-center.png assets/screenshots/issue-panel.png assets/screenshots/rovo-agent.png
+
 ## Product facts and policy sources
 
-The wording was checked against the ContextGuard app’s current manifest, snapshot/finding/monitoring storage contracts, and product documentation. Atlassian platform data handling is subject to its current Forge-hosted storage lifecycle, Marketplace privacy guidelines, Forge user privacy guide, Atlassian Privacy Policy, and AI Trust Center. Review the source policies at publication time because they may change.
+Product copy reflects production version 2.1.0 and owner-confirmed evidence: production deployment succeeded, Runs on Atlassian eligibility was confirmed, hosted development migration and privacy cleanup passed, and hosted Rovo acceptance passed. Cleanup of legacy reviewer identifiers in the separate production installation remains unverified. The site also records the remaining privacy classification and legal review decisions. Atlassian platform data handling is subject to its current Forge-hosted storage lifecycle, Marketplace privacy guidelines, Forge user privacy guide, Atlassian Privacy Policy, and AI Trust Center; recheck these sources before publication because they may change.
 
 - https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/
 - https://developer.atlassian.com/platform/marketplace/data-privacy-guidelines/
 - https://developer.atlassian.com/platform/forge/user-privacy-guidelines/
+- https://developer.atlassian.com/platform/forge/runtime-reference/privacy-api/
+- https://developer.atlassian.com/platform/forge/runs-on-atlassian/
 - https://www.atlassian.com/legal/privacy-policy
 - https://www.atlassian.com/trust/ai

@@ -31,12 +31,17 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Temporal context integrity for Jira</span>
+          <p class="release-tag">Production release 2.1.0</p>
           <h1>Keep work aligned when decisions change.</h1>
           <p class="lead">ContextGuard gives software teams a clear way to compare important work-item context with an explicit baseline, follow confirmed Jira dependencies, and keep review obligations visible.</p>
           <div class="actions">
             <a class="button" href="#how-it-works">See how it works</a>
             <a class="button secondary" href="support.html">Setup and support</a>
           </div>
+          <div class="actions">
+            <a class="button install-cta" href="support.html#installation">Ask about installation</a>
+          </div>
+          <p class="install-note">Contact the developer for the current approved installation route.</p>
         </div>
         <aside class="hero-art" aria-label="Illustrative context review flow">
           <div class="art-top"><span>Illustrative workflow</span><span class="status-pill">Evidence-led</span></div>
@@ -59,6 +64,33 @@
           </div>
           <p class="art-caption">This diagram is illustrative and does not show live Jira data.</p>
         </aside>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="showcase-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Product in Jira</span>
+          <h2 id="showcase-title">A closer look at ContextGuard.</h2>
+          <p>Three connected Jira experiences make changes easier to inspect and review. This overview describes product capabilities; no customer or demonstration screenshots are shown.</p>
+        </div>
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <span class="showcase-kicker">Project view</span>
+            <h3>Project command center</h3>
+            <p>Explore confirmed dependency direction, inspect evidence paths, and filter persistent review obligations for work currently visible to you.</p>
+          </article>
+          <article class="showcase-card">
+            <span class="showcase-kicker">Work-item view</span>
+            <h3>Jira issue panel</h3>
+            <p>Capture and compare a work item’s baseline, review pending signals, and manage authorized finding lifecycle actions.</p>
+          </article>
+          <article class="showcase-card">
+            <span class="showcase-kicker">Read-only assistant</span>
+            <h3>ContextGuard Integrity in Rovo</h3>
+            <p>Ask for explanations grounded in current, permission-visible ContextGuard findings and dependency evidence.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -134,13 +166,17 @@
           <span class="eyebrow">Privacy-aware by design</span>
           <h2 id="trust-title">Current-user access. Compact stored evidence.</h2>
           <p>Interactive Jira reads use the acting user’s permissions. Forge SQL is scoped to an app installation. ContextGuard stores hashes and structured review evidence rather than historical description text.</p>
-          <p>Lifecycle audit events retain the acting Atlassian account ID. See the privacy draft for a complete description of data and current deletion limits.</p>
+          <p>Production version 2.1.0 no longer writes reviewer account IDs to new finding lifecycle history. The bounded cleanup of legacy identifiers has completed on the hosted development installation; cleanup of legacy records in the separate production installation has not yet been verified. Other stored identifiers and evidence may still be personal data in context.</p>
           <a class="inline-link" href="privacy.html">Read the privacy policy draft →</a>
         </div>
         <div class="product-cta">
           <h3>Rovo, grounded in ContextGuard</h3>
           <p>The native read-only agent explains visible findings, temporal comparison states, and confirmed dependency paths. It cannot acknowledge or resolve findings, or capture or advance baselines.</p>
           <p>Rovo may process prompts and action results under Atlassian’s platform terms and site settings. ContextGuard does not call a separate AI provider.</p>
+          <div class="eligibility-note">
+            <strong>Runs on Atlassian eligibility</strong>
+            <p>Production version 2.1.0 has been confirmed eligible for the Runs on Atlassian program. This eligibility is not an additional security certification. <a href="https://developer.atlassian.com/platform/forge/runs-on-atlassian/" rel="noreferrer">About the program</a>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -161,7 +197,7 @@
     <div class="footer-inner">
       <a class="footer-brand" href="index.html"><img src="assets/contextguard.svg" alt="" width="28" height="28"><span>ContextGuard</span></a>
       <nav class="footer-nav" aria-label="Footer navigation"><a href="privacy.html">Privacy draft</a><a href="terms.html">Terms draft</a><a href="support.html">Support</a></nav>
-      <p class="footer-note">Developed by Ankit Saini. ContextGuard identifies potential review needs; it does not determine that software is defective or incorrect.</p>
+      <p class="footer-note">Developed by Ankit Saini. <a href="mailto:supportcontextguard@gmail.com">Contact support</a>. ContextGuard identifies potential review needs; it does not determine that software is defective or incorrect.</p>
     </div>
   </footer>
 </body>
