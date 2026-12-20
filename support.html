@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get started with ContextGuard, capture a Jira baseline, evaluate pending context signals, and inspect review evidence.">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Support and Getting Started — ContextGuard</title>
+  <link rel="icon" href="assets/contextguard.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="ContextGuard home"><img src="assets/contextguard.svg" alt="" width="38" height="38"><span>ContextGuard</span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Product</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Getting started and troubleshooting</span>
+        <h1>Support and setup</h1>
+        <p class="lead">Start with one visible Jira work item, establish its baseline deliberately, then follow confirmed dependency evidence when context changes.</p>
+        <div class="draft-banner" role="note">Support contact is not yet supplied. Before publication, replace <span class="owner-placeholder">[PUBLIC SUPPORT CONTACT REQUIRED]</span> with a monitored address or support channel.</div>
+      </div>
+    </section>
+    <article class="container document">
+      <h2>Before you begin</h2>
+      <ul>
+        <li>ContextGuard is a Forge app for Jira Cloud. A site administrator installs it and controls access.</li>
+        <li>Use an account that can view the Jira work items you want to inspect. Baseline capture, advancement, finding recording, and lifecycle changes require the relevant Jira edit permission on the active work item.</li>
+        <li>Rovo is optional and depends on the site’s Rovo availability and settings. The app’s three ContextGuard Rovo actions are read-only.</li>
+      </ul>
+      <p><strong>Installation:</strong> after production distribution is approved, use the official Atlassian Marketplace listing or the install link published by the app owner. The exact listing URL is not yet supplied. Never install from a link you cannot verify.</p>
+
+      <h2>First setup: create a useful baseline</h2>
+      <ol>
+        <li>Open an important decision, requirement, or other context-bearing Jira work item.</li>
+        <li>Open the ContextGuard issue panel and choose <strong>Capture baseline</strong>. The action captures current supported context for that work item. It does not create baselines for other project items.</li>
+        <li>Confirm the item’s dependency links use Jira’s supported <strong>Blocks</strong> relationship. If A blocks B, A is the upstream prerequisite and B is downstream. The reverse view, B is blocked by A, describes the same direction. Informational links such as relates to do not propagate dependency exposure.</li>
+        <li>Use <strong>Check for changes</strong> to compare current supported context with that item’s baseline. This is read-only. It does not advance the baseline.</li>
+      </ol>
+
+      <h2>When a Jira item changes</h2>
+      <p>A supported Jira event can mark an already baseline-backed item as pending evaluation. Background processing records a minimal signal only: it does not read issue content as the event actor and does not create findings. A pending signal is not a confirmed material change.</p>
+      <p>Open the source work item as a user with current access. Choose <strong>Evaluate and record findings</strong> to request fresh, permission-aware evaluation and explicitly persist confirmed review obligations. Partial or unavailable evidence remains visible as a limitation; it is not treated as unchanged. Baseline advancement is a separate explicit operation and does not clear the pending signal or resolve findings.</p>
+
+      <h2>Inspect and manage a review obligation</h2>
+      <p>Use the project ContextGuard page to explore the visible dependency graph and review queue. Select a finding to see its source, affected work item, changed field categories, evidence path, distance, lifecycle state, and coverage limitations. The graph is a visual aid; the textual evidence path provides the same direction in readable form.</p>
+      <p>From an authorized work-item panel, a reviewer may acknowledge, resolve, or reopen a finding. These are separate lifecycle operations. Resolving a finding does not capture or advance a baseline. A new confirmed evidence revision may reopen a resolved obligation. A missing candidate, inaccessible item, or partial evaluation does not automatically resolve a finding.</p>
+      <div class="callout"><strong>Read the finding carefully.</strong> It means that evidence suggests review may be useful. It does not prove that downstream code is incorrect or that a team has missed a required change.</div>
+
+      <h2 id="using-rovo">Use ContextGuard Integrity in Rovo</h2>
+      <ol>
+        <li>Open Jira’s native Rovo Chat and choose <strong>Browse agents</strong>.</li>
+        <li>Select <strong>ContextGuard Integrity</strong>.</li>
+        <li>Ask a bounded question, for example: “Explain the visible review obligations for this work item” or “Show the downstream dependency paths from this decision.”</li>
+      </ol>
+      <p>The agent can explain permission-visible persistent findings, current comparison states, and confirmed dependency paths. It cannot capture or advance baselines or mutate findings. Product-specific information is retrieved through ContextGuard’s current-user, permission-aware actions; Rovo’s natural-language response can still be incomplete or mistaken. Verify evidence in Jira. See <a href="privacy.html">the privacy draft</a> for how Rovo action data is handled.</p>
+
+      <h2>Common issues</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">What you see</th><th scope="col">What to check</th></tr></thead>
+          <tbody>
+            <tr><td>No baseline</td><td>Open the intended source work item and use the explicit Capture baseline action. A project scan does not create baselines.</td></tr>
+            <tr><td>Pending signal remains</td><td>Run a fresh authorized evaluation. The signal clears only when the captured generation can be marked evaluated under completeness and concurrency safeguards; later or partial signals can remain pending.</td></tr>
+            <tr><td>Evidence is partial or unavailable</td><td>Check current Jira access, required fields, relationship visibility, and service availability. ContextGuard does not interpret missing evidence as unchanged.</td></tr>
+            <tr><td>Cannot record or change lifecycle</td><td>Confirm you can currently view the evidence and have the required Jira Edit Issues permission for the active work item. Reopen or refresh after a conflict.</td></tr>
+            <tr><td>Rovo does not show the agent</td><td>Check that Rovo is enabled for the site and use Chat → Browse agents. Availability is controlled by Atlassian and the site administrator.</td></tr>
+            <tr><td>Storage is not ready</td><td>Ask the Jira site administrator to verify the app installation and migration status, then retry. Do not uninstall/reinstall as a troubleshooting shortcut; Forge data recovery is platform-managed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Contact support</h2>
+      <p>Developer: Ankit Saini.</p>
+      <p>Support channel: <span class="owner-placeholder">[PUBLIC SUPPORT CONTACT REQUIRED]</span>.</p>
+      <p>When contacting support, include the app version if visible, a brief description, the Jira product/site name, and a sanitized timestamp. Do not send passwords, API tokens, private descriptions, customer secrets, or full raw Jira payloads unless the owner has asked for a secure and appropriate channel.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html"><img src="assets/contextguard.svg" alt="" width="28" height="28"><span>ContextGuard</span></a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="privacy.html">Privacy draft</a><a href="terms.html">Terms draft</a><a href="support.html" aria-current="page">Support</a></nav>
+      <p class="footer-note">Installation and support links must be confirmed by the owner before this site is published.</p>
+    </div>
+  </footer>
+</body>
+</html>

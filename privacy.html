@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draft privacy policy for ContextGuard, the Jira context integrity app developed by Ankit Saini.">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Privacy Policy Draft — ContextGuard</title>
+  <link rel="icon" href="assets/contextguard.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="ContextGuard home"><img src="assets/contextguard.svg" alt="" width="38" height="38"><span>ContextGuard</span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Product</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Transparency and data handling</span>
+        <h1>Privacy policy</h1>
+        <p class="lead">This draft describes how ContextGuard handles Jira information, persistent review evidence, and Atlassian Rovo processing.</p>
+        <div class="draft-banner" role="note">DRAFT — Owner review and publication details are required before this policy is made public or linked to an installation.</div>
+        <p><strong>Developer:</strong> Ankit Saini<br><strong>Draft reviewed:</strong> 20 December 2026<br><strong>Effective date:</strong> Not set. This draft is not yet an effective notice.</p>
+      </div>
+    </section>
+    <article class="container document">
+      <div class="callout">
+        <strong>Owner action required:</strong> add a monitored public privacy contact at <span class="owner-placeholder">[PUBLIC PRIVACY CONTACT REQUIRED]</span>. Confirm the developer’s legal/business identity and applicable legal notices. Establish and document a workable process for access, correction, and erasure requests for stored Atlassian account IDs before publication. The current app has no end-user account-data export or deletion control.
+      </div>
+
+      <h2>1. Who develops ContextGuard</h2>
+      <p>ContextGuard is developed by Ankit Saini. The legal entity or business name that should appear in a commercial agreement is <span class="owner-placeholder">[OWNER TO CONFIRM LEGAL ENTITY / INDIVIDUAL STATUS]</span>. This draft does not select a governing jurisdiction or make a legal-role determination.</p>
+
+      <h2>2. What the app does</h2>
+      <p>ContextGuard is a Jira app for comparing selected work-item context with explicit baselines, analyzing confirmed Jira Blocks relationships, and managing persistent review obligations. A Jira event can mark baseline-backed work as pending evaluation. Background processing does not retrieve Jira content or autonomously generate findings. A user must initiate a current, permission-aware evaluation; a separate authorized recording operation may persist confirmed findings.</p>
+      <p>Potential dependency exposure is a prompt for human review. It is not evidence by itself that downstream work is defective, incorrect, or stale.</p>
+
+      <h2>3. Information processed</h2>
+      <p>When a user opens the app or requests a scan, ContextGuard requests selected Jira work-item fields through Atlassian APIs in the current user’s context. The exact requested fields vary by operation and may include numeric work-item and project IDs, current issue key, summary, description, status, issue type, priority, labels, resolution, parent, update time, and issue links. Jira applies the user’s current access restrictions to these requests. The app does not use an app-level Jira identity to bypass the user’s visibility.</p>
+      <ul>
+        <li><strong>Current Jira content:</strong> summaries, descriptions, status and relationship information may be read when needed for the requested comparison or analysis. Jira text is processed in memory for normalization and display; ContextGuard does not retain old raw descriptions or full Jira API responses in its snapshot or finding tables.</li>
+        <li><strong>Project and work-item identity:</strong> stable numeric project and work-item IDs are stored for snapshot, finding, and monitoring association. Current keys and summaries can be retrieved from Jira for an authorized view; they are not the persistent primary identities.</li>
+        <li><strong>Context snapshots:</strong> Forge SQL stores schema and policy versions, capture and baseline timestamps, field availability/completeness metadata, bounded snapshot history, and per-field SHA-256 fingerprints. Relationship fingerprints use stable IDs only after linked endpoints are confirmed visible. A fingerprint is not encryption or anonymization and may reveal equality or support guessing of low-entropy content.</li>
+        <li><strong>Persistent review findings:</strong> the app stores finding and rule identifiers, source/affected/member work-item IDs, structured evidence paths or cycle edges, changed-field names or status categories, categorical review priority, controlled limitation codes, lifecycle state and timestamps, evidence revision fingerprints, and bounded lifecycle history. Raw Jira descriptions, free-text reviewer notes, and mutable issue summaries or keys are not stored in a finding.</li>
+        <li><strong>Lifecycle audit identity:</strong> the trusted Atlassian account ID for the actor is retained with finding creation or evidence-change audit events and when a reviewer acknowledges, resolves, or reopens a finding, together with the event and timestamp. This is personal data. ContextGuard does not use a model-supplied account ID.</li>
+        <li><strong>Monitoring signals:</strong> a bounded record associates project/work-item IDs with event and evaluated generations and the last qualifying evaluation time. Product-event payloads are reduced to identifiers and controlled event type; raw event bodies, descriptions, comments, and actors are not persisted in monitoring records.</li>
+      </ul>
+
+      <h2>4. Why information is used</h2>
+      <p>Information is used only to provide the requested Jira context view, calculate deterministic field comparisons and dependency paths, track a pending signal for an existing baseline, and maintain review state and audit history. The app does not use Jira text to train a model, conduct advertising, or build a separate profile. No analytics or tracking cookies are used by the ContextGuard application.</p>
+
+      <h2>5. Storage, recipients, and service providers</h2>
+      <p>Persistent ContextGuard application data is stored in Forge SQL, an Atlassian-hosted storage service that is scoped to the app installation. Jira content and identifiers remain subject to the host site’s access controls. App data may be handled by Atlassian as part of providing Jira, Forge storage, Forge functions, and Rovo. Forge’s storage and platform processing are governed by Atlassian’s terms and privacy materials. ContextGuard does not operate an external backend, external database, analytics provider, or separate AI API.</p>
+      <p>If a user invokes the native ContextGuard Integrity Rovo agent, the user’s prompt and the bounded action results returned by ContextGuard are made available to the Atlassian Rovo platform so it can generate a response. The action results can include permission-visible issue keys and summaries, finding states, changed field names, paths, and limitations. They do not include raw SQL rows, internal hashes, hidden work-item identifiers, or historical raw descriptions. Atlassian describes Rovo’s model routing and controls in its <a href="https://www.atlassian.com/trust/ai" rel="noreferrer">AI Trust Center</a>; providers and processing may depend on current Atlassian services and site configuration. ContextGuard does not select or operate those model providers. Rovo is read-only for ContextGuard: it cannot change Jira data, findings, or baselines.</p>
+
+      <h2>6. Retention and deletion</h2>
+      <p>ContextGuard has application-level bounds, not a universal time-based retention promise. Snapshot history is capped at 20 snapshots per work item. A finding’s lifecycle history is capped at 50 entries; the finding itself is not automatically removed when resolved or when later evaluations return no candidates. Monitoring keeps a compact per-work-item state record and does not currently expose an end-user deletion control. The app does not promise that data is deleted immediately when a user leaves a project or loses access.</p>
+      <p>The app currently provides no self-service operation to export, correct, or erase a person’s lifecycle audit identity. Contact the owner using the address that must be supplied above. The owner must verify the request, identify the affected installation records, and handle it in accordance with applicable law and Atlassian’s developer privacy requirements. Do not send passwords, tokens, or Jira content in an initial request. A deletion request may require coordination with the site administrator and Atlassian. No response deadline or deletion outcome is promised in this unapproved draft.</p>
+      <p>Forge-hosted storage follows Atlassian’s current installation lifecycle and retention rules. Uninstalling an app does not mean ContextGuard controls immediate deletion; reinstalling creates a distinct installation and does not automatically restore previous data. See Atlassian’s current <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/" rel="noreferrer">Forge-hosted storage data lifecycle</a> and <a href="https://developer.atlassian.com/platform/forge/recover-app-installation/" rel="noreferrer">installation recovery guidance</a>. Those platform rules may change and do not create a ContextGuard archive or recovery guarantee.</p>
+
+      <h2>7. Security and access controls</h2>
+      <p>Interactive Jira reads use the current user’s Jira permissions and the app declares the Jira work-read scope. Stable resource IDs supplied by a browser or Rovo model are selectors only; server-side Jira checks establish access. Finding responses are withheld if required source, affected, intermediate-path, or cycle-member visibility cannot be revalidated. Forge SQL statements are parameterized and storage is installation-scoped. Stored context fingerprints are not encryption. No security measure can guarantee absolute security.</p>
+
+      <h2>8. Your choices and privacy requests</h2>
+      <p>Users can choose whether to use ContextGuard features and whether to invoke Rovo, subject to site configuration. Jira administrators control app installation and site access. Depending on applicable law, individuals may have rights to access, correct, or request deletion of personal information.</p>
+      <p><strong>Proposed request procedure — not operational until the owner confirms it:</strong> contact <span class="owner-placeholder">[PUBLIC PRIVACY CONTACT REQUIRED]</span>, say the request concerns ContextGuard, and provide only enough information to identify the relevant Atlassian account and site. Do not include Jira descriptions, tokens, or unrelated personal data. The owner must verify the requester, locate the account ID in the bounded finding audit records, assess the applicable request, coordinate with the site administrator or Atlassian where needed, and respond using the supplied contact channel. The app currently has no self-service personal-data request mechanism, and no response deadline or outcome is promised in this draft. The owner must establish and test this procedure before publication.</p>
+
+      <h2>9. Children</h2>
+      <p>ContextGuard is designed for professional Jira software teams and is not directed to children.</p>
+
+      <h2>10. Changes to this notice</h2>
+      <p>The owner should publish a dated, approved version at this stable page URL before installation and update it when data handling materially changes. The current draft has no effective date.</p>
+
+      <h2>11. Related Atlassian policies</h2>
+      <ul>
+        <li><a href="https://www.atlassian.com/legal/privacy-policy" rel="noreferrer">Atlassian Privacy Policy</a></li>
+        <li><a href="https://developer.atlassian.com/platform/marketplace/data-privacy-guidelines/" rel="noreferrer">Atlassian Marketplace data privacy guidelines</a></li>
+        <li><a href="https://developer.atlassian.com/platform/forge/user-privacy-guidelines/" rel="noreferrer">Atlassian user privacy guide for Forge app developers</a></li>
+        <li><a href="https://developer.atlassian.com/platform/forge/developer-terms/" rel="noreferrer">Atlassian Developer Terms</a></li>
+      </ul>
+      <p>These references are supplied for context and do not replace review of the current terms or legal advice.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html"><img src="assets/contextguard.svg" alt="" width="28" height="28"><span>ContextGuard</span></a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="privacy.html" aria-current="page">Privacy draft</a><a href="terms.html">Terms draft</a><a href="support.html">Support</a></nav>
+      <p class="footer-note">Draft only. Do not publish or use as a final privacy notice until owner and legal review is complete.</p>
+    </div>
+  </footer>
+</body>
+</html>

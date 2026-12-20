@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ContextGuard helps Jira teams trace changed decisions through confirmed dependencies and manage the work that may need review.">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>ContextGuard — Keep work aligned when decisions change</title>
+  <link rel="icon" href="assets/contextguard.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="ContextGuard home">
+        <img src="assets/contextguard.svg" alt="" width="38" height="38">
+        <span>ContextGuard</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Temporal context integrity for Jira</span>
+          <h1>Keep work aligned when decisions change.</h1>
+          <p class="lead">ContextGuard gives software teams a clear way to compare important work-item context with an explicit baseline, follow confirmed Jira dependencies, and keep review obligations visible.</p>
+          <div class="actions">
+            <a class="button" href="#how-it-works">See how it works</a>
+            <a class="button secondary" href="support.html">Setup and support</a>
+          </div>
+        </div>
+        <aside class="hero-art" aria-label="Illustrative context review flow">
+          <div class="art-top"><span>Illustrative workflow</span><span class="status-pill">Evidence-led</span></div>
+          <div class="flow-card changed">
+            <small>Upstream context</small>
+            <strong>A recorded decision changes</strong>
+            <p>Current context is compared with that work item’s own baseline.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-card">
+            <small>Confirmed relationship</small>
+            <strong>Blocks → dependent work</strong>
+            <p>Only visible, classified dependency paths are followed.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-card review">
+            <small>Human review</small>
+            <strong>Potential exposure stays actionable</strong>
+            <p>Review evidence, then manage the obligation with your team.</p>
+          </div>
+          <p class="art-caption">This diagram is illustrative and does not show live Jira data.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Make change traceable</span>
+          <h2 id="why-title">From a changed decision to a reviewable path.</h2>
+          <p>ContextGuard connects temporal comparisons with Jira’s directed Blocks relationships, so teams can inspect why downstream work surfaced for review.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="number" aria-hidden="true">01</div>
+            <h3>Establish a baseline</h3>
+            <p>Capture a deliberate snapshot for a visible work item. Baselines are never created for a project automatically.</p>
+          </article>
+          <article class="card">
+            <div class="number" aria-hidden="true">02</div>
+            <h3>Follow confirmed dependencies</h3>
+            <p>If A blocks B, A is upstream and B is downstream. Informational links do not carry impact through the graph.</p>
+          </article>
+          <article class="card">
+            <div class="number" aria-hidden="true">03</div>
+            <h3>Review persistent evidence</h3>
+            <p>Findings retain a bounded evidence path and a separate review lifecycle. A finding is a reason to review, not proof of a defect.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A deliberate workflow</span>
+          <h2 id="workflow-title">Signals first. Evidence after an authorized review.</h2>
+          <p>Background Jira events create pending signals only. A person with the right Jira access starts a fresh evaluation and, when authorized, records the resulting review obligations.</p>
+        </div>
+        <div class="flow-steps">
+          <article class="step"><span class="step-index">STEP 01</span><h3>Capture</h3><p>Choose a decision or requirement and explicitly capture its baseline.</p></article>
+          <article class="step"><span class="step-index">STEP 02</span><h3>Change</h3><p>A Jira event may mark baseline-backed context as needing evaluation.</p></article>
+          <article class="step"><span class="step-index">STEP 03</span><h3>Evaluate</h3><p>Run a current-user permission-aware comparison and inspect coverage.</p></article>
+          <article class="step"><span class="step-index">STEP 04</span><h3>Record and review</h3><p>Persist confirmed obligations, inspect paths, and acknowledge or resolve them.</p></article>
+        </div>
+        <div class="callout"><strong>Important:</strong> a pending signal is not a confirmed material change. ContextGuard does not autonomously read Jira or generate findings in the background.</div>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="evidence-title">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Built for explainability</span>
+          <h2 id="evidence-title">See the evidence, not a mystery score.</h2>
+          <p>Explore direct and transitive paths, inspect changed field classifications, and keep open, acknowledged, and resolved obligations distinct.</p>
+          <ul class="check-list">
+            <li>Stable work-item identity and deterministic dependency paths</li>
+            <li>Explicit partial-coverage and visibility limitations</li>
+            <li>Persistent findings that survive baseline advancement</li>
+            <li>No claim that downstream implementation is wrong</li>
+          </ul>
+        </div>
+        <div class="product-cta">
+          <span class="eyebrow">Native Jira experience</span>
+          <h2>Work where your team already works.</h2>
+          <p>Use the ContextGuard issue panel for work-item snapshots and review actions, the project page for a command-center view, and the native ContextGuard Integrity Rovo agent for read-only evidence explanations.</p>
+          <a class="inline-link" href="support.html#using-rovo">Read the Rovo setup guidance →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trust-title">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Privacy-aware by design</span>
+          <h2 id="trust-title">Current-user access. Compact stored evidence.</h2>
+          <p>Interactive Jira reads use the acting user’s permissions. Forge SQL is scoped to an app installation. ContextGuard stores hashes and structured review evidence rather than historical description text.</p>
+          <p>Lifecycle audit events retain the acting Atlassian account ID. See the privacy draft for a complete description of data and current deletion limits.</p>
+          <a class="inline-link" href="privacy.html">Read the privacy policy draft →</a>
+        </div>
+        <div class="product-cta">
+          <h3>Rovo, grounded in ContextGuard</h3>
+          <p>The native read-only agent explains visible findings, temporal comparison states, and confirmed dependency paths. It cannot acknowledge or resolve findings, or capture or advance baselines.</p>
+          <p>Rovo may process prompts and action results under Atlassian’s platform terms and site settings. ContextGuard does not call a separate AI provider.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Start with one decision</span>
+          <h2>Make an important upstream choice reviewable.</h2>
+          <p>Open a visible Jira work item, capture a baseline, and connect its dependent work with confirmed Blocks relationships. Your team decides what the evidence means.</p>
+        </div>
+        <a class="button" href="support.html">Read the getting-started guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html"><img src="assets/contextguard.svg" alt="" width="28" height="28"><span>ContextGuard</span></a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="privacy.html">Privacy draft</a><a href="terms.html">Terms draft</a><a href="support.html">Support</a></nav>
+      <p class="footer-note">Developed by Ankit Saini. ContextGuard identifies potential review needs; it does not determine that software is defective or incorrect.</p>
+    </div>
+  </footer>
+</body>
+</html>
