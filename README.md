@@ -4,15 +4,15 @@ A dependency-free static website for the ContextGuard Jira app. It contains a pr
 
 ## Before publishing
 
-The privacy policy and terms are drafts, not legal advice or approved contracts. They describe production version 2.1.0 and the verified privacy-minimizing implementation, while keeping incomplete production-installation cleanup and legal decisions explicit. Do not present them as final until the owner completes the decisions below.
+The privacy policy and terms are drafts, not legal advice or approved contracts. They describe production version 2.1.0 and the verified privacy-minimizing implementation, while keeping fresh production-installation verification and legal decisions explicit. Do not present them as final until the owner completes the decisions below.
 
 ### Required before public distribution
 
 - Ankit Saini is confirmed as the individual developer. ContextGuard is a product brand, not a claimed registered company.
 - Confirm that supportcontextguard@gmail.com is actively monitored and that the owner can handle support and privacy requests.
-- Production version 2.1.0 no longer writes reviewer account IDs to new finding lifecycle history. The bounded legacy cleanup completed on the hosted development installation; completion has not yet been verified for the separate production installation. Do not claim production legacy records are clean until that check is complete.
+- Production version 2.1.0 no longer writes reviewer account IDs to new finding lifecycle history. The bounded legacy cleanup completed on the hosted development installation; the installation list on 20 December 2026 showed only development and no active production installations. Verify schema initialization and cleanup state on a fresh production installation.
 - Obtain owner/legal review of whether retained Jira project/work-item IDs, evidence paths, timestamps, and fingerprints are personal data in context, and whether Atlassian’s user-data reporting requirements apply. The app has no self-service account-specific export or selective-erasure workflow. Do not describe stored data as anonymous solely because reviewer account IDs are no longer written.
-- Have qualified counsel review the final privacy notice and terms. Decide applicable law/venue, complete the warranty/liability provisions, and set an effective date only after approval.
+- Have qualified counsel review the final privacy notice and terms. Review the proposed approach of no exclusive venue, contractual damages exclusion or monetary cap, and set an effective date only after approval.
 - A direct installation link has not been supplied. The landing page instead points users to installation guidance and the contact address; add a link only after the owner supplies a verified official route.
 
 ### Optional or future commercial decisions
@@ -66,7 +66,7 @@ From this directory, check the pages with any static file server or open index.h
 
 ## Publish with GitHub Pages
 
-Publishing is an owner action; preparing these files has not published the website.
+GitHub Pages deployment succeeded on 20 December 2026. This review branch does not change the published website until merged.
 
 1. The current local repository remote is Ankitsaini0211/contextguard-website on branch main. Confirm that this is the intended public repository and that the owner has permission to publish it. A custom domain is optional.
 2. Review the public privacy policy and terms first. Remove all owner/contact placeholders and confirm the privacy request handling process.
@@ -112,7 +112,7 @@ After adding real screenshot files, stage them as an explicit additional path, f
 
 ## Product facts and policy sources
 
-Product copy reflects production version 2.1.0 and owner-confirmed evidence: production deployment succeeded, Runs on Atlassian eligibility was confirmed, hosted development migration and privacy cleanup passed, and hosted Rovo acceptance passed. Cleanup of legacy reviewer identifiers in the separate production installation remains unverified. The site also records the remaining privacy classification and legal review decisions. Atlassian platform data handling is subject to its current Forge-hosted storage lifecycle, Marketplace privacy guidelines, Forge user privacy guide, Atlassian Privacy Policy, and AI Trust Center; recheck these sources before publication because they may change.
+Product copy reflects production version 2.1.0 and owner-confirmed evidence: production deployment succeeded, Runs on Atlassian eligibility was confirmed, hosted development migration and privacy cleanup passed, and hosted Rovo acceptance passed. The installation list on 20 December 2026 showed no active production installations; fresh production-installation verification remains open. The site also records the remaining privacy classification and legal review decisions. Atlassian platform data handling is subject to its current Forge-hosted storage lifecycle, Marketplace privacy guidelines, Forge user privacy guide, Atlassian Privacy Policy, and AI Trust Center; recheck these sources before publication because they may change.
 
 - https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/
 - https://developer.atlassian.com/platform/marketplace/data-privacy-guidelines/
